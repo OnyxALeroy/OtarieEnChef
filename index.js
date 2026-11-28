@@ -107,6 +107,8 @@ async function handleRandom(interaction) {
   await interaction.reply({ embeds: [buildQuoteEmbed(quote, ' • tirée au hasard')] });
 }
 
+client.on('error', (error) => console.error('Erreur client :', error));
+
 client.once(Events.ClientReady, (c) => {
   console.log(`🦭 Otarie en Chef est connecté en tant que ${c.user.tag}`);
 });
@@ -131,12 +133,18 @@ client.on(Events.InteractionCreate, async (interaction) => {
   } catch (error) {
     console.error('Erreur d\'interaction :', error);
     if (interaction.isRepliable() && !interaction.deferred && !interaction.replied) {
-      await interaction.reply({
-        content: '⚠️ Une erreur est survenue. Réessayez plus tard.',
-        flags: MessageFlags.Ephemeral,
-      });
+      try {
+        await interaction.reply({
+          content: '⚠️ Une erreur est survenue. Réessayez plus tard.',
+          flags: MessageFlags.Ephemeral,
+        });
+      } catch (callbackError) {
+        console.error('Le callback d\'erreur a également échoué :', callbackError);
+      }
     }
   }
 });
+
+process.on('unhandledRejection', (reason) => console.error('Rejet non géré :', reason));
 
 client.login(DISCORD_TOKEN);

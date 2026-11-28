@@ -8,7 +8,8 @@ const dataDir = join(__dirname, 'data');
 mkdirSync(dataDir, { recursive: true });
 
 const db = new Database(join(dataDir, 'otarie.db'));
-db.pragma('journal_mode = WAL');
+db.pragma('journal_mode = DELETE');
+db.pragma('busy_timeout = 5000');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS quotes (
