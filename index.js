@@ -19,25 +19,11 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 const COLOR = 0x2c7da0;
 
-function formatDate(iso) {
-  return new Date(`${iso.replace(' ', 'T')}Z`).toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
-
 function buildQuoteEmbed(quote, extraFooter = '') {
-  const description = quote.author
-    ? `**« ${quote.text} »**\n— *${quote.author}*`
-    : `**« ${quote.text} »**`;
   return new EmbedBuilder()
     .setColor(COLOR)
-    .setDescription(description)
-    .setFooter({
-      text: `Soumise par ${quote.submitted_by_name} • #${quote.id}${extraFooter} • ${formatDate(quote.created_at)}`,
-    })
-    .setTimestamp(new Date(`${quote.created_at.replace(' ', 'T')}Z`));
+    .setDescription(`# ${quote.text}`)
+    .setFooter({ text: `Soumise par ${quote.submitted_by_name}${extraFooter}` });
 }
 
 async function handleAjouter(interaction) {
