@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, 'data');
 mkdirSync(dataDir, { recursive: true });
 
-const db = new Database(join(dataDir, 'chevreuil.db'));
+const db = new Database(join(dataDir, 'otarie.db'));
 db.pragma('journal_mode = WAL');
 
 db.exec(`

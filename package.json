@@ -1,7 +1,7 @@
 {
-  "name": "chevreuilcomm",
+  "name": "otarie-en-chef",
   "version": "1.0.0",
-  "description": "Hub à citations Discord 🦌",
+  "description": "Hub à citations Discord 🦭",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OnyxALeroy/ChevreuilComm-re.git"
+    "url": "git+https://github.com/OnyxALeroy/Otarie-en-Chef-re.git"
   },
   "keywords": [],
   "author": "",
   "license": "UNLICENSED",
   "bugs": {
-    "url": "https://github.com/OnyxALeroy/ChevreuilComm-re/issues"
+    "url": "https://github.com/OnyxALeroy/Otarie-en-Chef-re/issues"
   },
-  "homepage": "https://github.com/OnyxALeroy/ChevreuilComm-re#readme",
+  "homepage": "https://github.com/OnyxALeroy/Otarie-en-Chef-re#readme",
   "type": "module",
   "dependencies": {
     "better-sqlite3": "^13.2.0",

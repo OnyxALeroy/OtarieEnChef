@@ -1,7 +1,7 @@
 services:
   bot:
     build: .
-    container_name: chevreuilcomm
+    container_name: otarie-en-chef
     restart: unless-stopped
     env_file: .env
     volumes:

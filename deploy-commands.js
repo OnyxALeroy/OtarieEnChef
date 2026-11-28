@@ -15,8 +15,8 @@ if (!GUILD_ID) {
 
 const commands = [
   new SlashCommandBuilder()
-    .setName('chevreuil')
-    .setDescription('Le hub à citations du serveur 🦌')
+    .setName('otarie')
+    .setDescription('Le hub à citations du serveur 🦭')
     .addSubcommand((sub) =>
       sub
         .setName('ajouter')
@@ -52,7 +52,7 @@ client.once('ready', async () => {
     const guild = client.guilds.cache.get(GUILD_ID) ?? (await client.guilds.fetch(GUILD_ID));
     await guild.commands.set(commands);
     console.log(`✅ Commandes enregistrées sur le serveur « ${guild.name} » (${guild.id}).`);
-    console.log('   /chevreuil ajouter | /chevreuil list | /chevreuil random');
+    console.log('   /otarie ajouter | /otarie list | /otarie random');
   } catch (error) {
     console.error('❌ Échec de l\'enregistrement des commandes :', error);
     process.exitCode = 1;

@@ -17,7 +17,7 @@ if (!DISCORD_TOKEN) {
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
-const COLOR = 0xa0522d;
+const COLOR = 0x2c7da0;
 
 function formatDate(iso) {
   return new Date(`${iso.replace(' ', 'T')}Z`).toLocaleDateString('fr-FR', {
@@ -54,7 +54,7 @@ async function handleAjouter(interaction) {
 
   try {
     await interaction.channel.send({ embeds: [buildQuoteEmbed(quote)] });
-    await interaction.editReply({ content: 'Citation enregistrée et publiée 🦌' });
+    await interaction.editReply({ content: 'Citation enregistrée et publiée 🦭' });
   } catch (error) {
     console.error('Erreur lors de la publication :', error);
     await interaction.editReply({
@@ -91,13 +91,13 @@ async function handleList(interaction) {
   }
 
   try {
-    await interaction.editReply({ content: `Je vous envoie les ${total} citations en MP 🦌` });
+    await interaction.editReply({ content: `Je vous envoie les ${total} citations en MP 🦭` });
     const chunks = chunkQuotes(getAllQuotes());
     for (const [i, lines] of chunks.entries()) {
       const header =
         chunks.length > 1
-          ? `**Citations du ChevreuilComm** (${i + 1}/${chunks.length})\n`
-          : '**Citations du ChevreuilComm**\n';
+          ? `**Citations de l'Otarie en Chef** (${i + 1}/${chunks.length})\n`
+          : '**Citations de l\'Otarie en Chef**\n';
       await interaction.user.send({ content: header + lines.join('\n') });
     }
   } catch (error) {
@@ -122,11 +122,11 @@ async function handleRandom(interaction) {
 }
 
 client.once(Events.ClientReady, (c) => {
-  console.log(`🦌 ChevreuilComm est connecté en tant que ${c.user.tag}`);
+  console.log(`🦭 Otarie en Chef est connecté en tant que ${c.user.tag}`);
 });
 
 client.on(Events.InteractionCreate, async (interaction) => {
-  if (!interaction.isChatInputCommand() || interaction.commandName !== 'chevreuil') return;
+  if (!interaction.isChatInputCommand() || interaction.commandName !== 'otarie') return;
 
   try {
     switch (interaction.options.getSubcommand()) {

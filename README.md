@@ -1,4 +1,4 @@
-# ChevreuilComm 🦌
+# Otarie en Chef 🦭
 
 Bot Discord de hub à citations pour un serveur privé.
 
@@ -6,18 +6,18 @@ Bot Discord de hub à citations pour un serveur privé.
 
 | Commande | Effet |
 |---|---|
-| `/chevreuil ajouter citation:"…" [auteur:"…"]` | Enregistre la citation et la publie immédiatement dans le salon sous forme d'embed formaté |
-| `/chevreuil list` | Envoie la liste de toutes les citations en **message privé** (pas de flood) |
-| `/chevreuil random` | Tire une citation au hasard et l'affiche dans le salon |
+| `/otarie ajouter citation:"…" [auteur:"…"]` | Enregistre la citation et la publie immédiatement dans le salon sous forme d'embed formaté |
+| `/otarie list` | Envoie la liste de toutes les citations en **message privé** (pas de flood) |
+| `/otarie random` | Tire une citation au hasard et l'affiche dans le salon |
 
-Les citations sont stockées dans une base SQLite (`data/chevreuil.db`).
+Les citations sont stockées dans une base SQLite (`data/otarie.db`).
 
 ## Développement (local)
 
 ```bash
 npm install
 cp .env.example .env   # puis remplir DISCORD_TOKEN et GUILD_ID
-npm run deploy        # enregistre les commandes sur le serveur (une seule fois)
+npm run deploy         # enregistre les commandes sur le serveur (une seule fois)
 npm start
 ```
 
@@ -36,12 +36,12 @@ sudo usermod -aG docker $USER   # puis déconnexion/reconnexion
 ### 2. Récupérer le projet et configurer
 
 ```bash
-git clone git@github.com:OnyxALeroy/ChevreuilComm-re.git
-cd ChevreuilComm-re
+git clone git@github.com:OnyxALeroy/Otarie-en-Chef-re.git
+cd Otarie-en-Chef-re
 cp .env.example .env   # remplir DISCORD_TOKEN et GUILD_ID
 ```
 
-- `DISCORD_TOKEN` : portail développeur Discord > Applications > ChevreuilComm > Bot > Reset Token
+- `DISCORD_TOKEN` : portail développeur Discord > Applications > Otarie en Chef > Bot > Reset Token
 - `GUILD_ID` : Discord > Paramètres > Avancé > **Mode développeur**, puis clic droit sur le serveur > « Copier l'identifiant du serveur »
 
 ### 3. Enregistrer les commandes (une seule fois)
@@ -70,5 +70,5 @@ docker compose up -d --build    # redéployer après une mise à jour (git pull)
 
 ## Sauvegarde / migration
 
-Toutes les citations vivent dans `data/chevreuil.db` : copier ce dossier suffit
+Toutes les citations vivent dans `data/otarie.db` : copier ce dossier suffit
 pour migrer ou sauvegarder l'état du bot.
