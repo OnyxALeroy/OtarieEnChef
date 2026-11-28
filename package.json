@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OnyxALeroy/Otarie-en-Chef-re.git"
+    "url": "git+https://github.com/OnyxALeroy/OtarieEnChef.git"
   },
   "keywords": [],
   "author": "",
   "license": "UNLICENSED",
   "bugs": {
-    "url": "https://github.com/OnyxALeroy/Otarie-en-Chef-re/issues"
+    "url": "https://github.com/OnyxALeroy/OtarieEnChef/issues"
   },
-  "homepage": "https://github.com/OnyxALeroy/Otarie-en-Chef-re#readme",
+  "homepage": "https://github.com/OnyxALeroy/OtarieEnChef#readme",
   "type": "module",
   "dependencies": {
     "better-sqlite3": "^13.2.0",

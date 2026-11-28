@@ -36,8 +36,8 @@ sudo usermod -aG docker $USER   # puis déconnexion/reconnexion
 ### 2. Récupérer le projet et configurer
 
 ```bash
-git clone git@github.com:OnyxALeroy/Otarie-en-Chef-re.git
-cd Otarie-en-Chef-re
+git clone git@github.com:OnyxALeroy/OtarieEnChef.git
+cd OtarieEnChef
 cp .env.example .env   # remplir DISCORD_TOKEN et GUILD_ID
 ```
 
